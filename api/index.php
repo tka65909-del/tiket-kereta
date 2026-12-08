@@ -17,10 +17,12 @@ foreach ($dirs as $dir) {
     if (!is_dir($dir)) mkdir($dir, 0755, true);
 }
 
-// Setup SQLite
-$dbPath = '/tmp/database.sqlite';
-$isNewDb = !file_exists($dbPath) || filesize($dbPath) === 0;
-if (!file_exists($dbPath)) touch($dbPath);
+// Copy database SQLite dari repo ke /tmp (agar writable)
+$dbSource = __DIR__ . '/../database/database.sqlite';
+$dbPath   = '/tmp/database.sqlite';
+if (!file_exists($dbPath) || filesize($dbPath) === 0) {
+    copy($dbSource, $dbPath);
+}
 
 // Set env
 putenv('DB_CONNECTION=sqlite');
@@ -38,14 +40,6 @@ $app = require_once __DIR__ . '/../bootstrap/app.php';
 
 $app->useStoragePath('/tmp/storage');
 $app->useBootstrapPath('/tmp/bootstrap');
-
-// Jalankan migration jika database baru/kosong
-if ($isNewDb) {
-    $artisan = $app->make(Illuminate\Contracts\Console\Kernel::class);
-    $artisan->call('migrate', ['--force' => true]);
-    $artisan->call('db:seed', ['--force' => true]);
-    $artisan->terminate();
-}
 
 $kernel   = $app->make(Illuminate\Contracts\Http\Kernel::class);
 $request  = Illuminate\Http\Request::capture();

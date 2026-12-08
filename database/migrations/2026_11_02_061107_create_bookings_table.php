@@ -17,10 +17,9 @@ return new class extends Migration
     $table->foreignId('schedule_id')->constrained()->onDelete('cascade');
     $table->integer('seat_booked');
     $table->decimal('total_price', 12, 2);
-    $table->string('status')->default('pending');
+    $table->string('status')->default('pending'); // 'pending', 'paid', 'cancelled'
     $table->string('payment_method')->nullable(); // Contoh: 'bca_va', 'mandiri_va', 'dana', 'gopay'
     $table->string('payment_code')->nullable();   // Menyimpan Nomor VA atau Token Pembayaran
-    $table->string('status')->default('pending'); // 'pending', 'paid', 'cancelled'
     $table->timestamps();
 });
     }
