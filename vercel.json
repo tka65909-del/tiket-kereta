@@ -20,6 +20,7 @@
     "APP_URL": "https://tiket-kereta-nine.vercel.app",
     "ASSET_URL": "https://tiket-kereta-nine.vercel.app",
     "DB_CONNECTION": "pgsql",
+    "DB_URL": "postgresql://neondb_owner:npg_j0YI7MRQOayp@ep-nameless-glitter-bivxhfcb.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&options=endpoint%3Dep-nameless-glitter-bivxhfcb",
     "DB_HOST": "ep-nameless-glitter-bivxhfcb.c-5.ap-southeast-1.aws.neon.tech",
     "DB_PORT": "5432",
     "DB_DATABASE": "neondb",
@@ -30,7 +31,8 @@
     "CACHE_STORE": "array",
     "SESSION_DRIVER": "cookie",
     "LOG_CHANNEL": "stderr",
-    "VERCEL": "1"
+    "VERCEL": "1",
+    "NEON_ENDPOINT_ID": "ep-nameless-glitter-bivxhfcb"
   },
   "routes": [
     {
