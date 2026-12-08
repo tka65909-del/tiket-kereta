@@ -11,23 +11,23 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <!-- Tailwind CDN agar style selalu aktif -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- App CSS -->
+        <link rel="stylesheet" href="{{ asset('build/assets/app-9FUxs5JH.css') }}">
+        <script src="{{ asset('build/assets/app-Dr67-uCa.js') }}" defer></script>
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <!-- Background Kereta Full Screen (Pasti Muncul) -->
+        <!-- Background Kereta Full Screen -->
         <div style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -999; overflow: hidden;">
             <img src="{{ asset('images/train-bg.jpg') }}" alt="Background Kereta" style="width: 100%; height: 100%; object-fit: cover;">
             <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4);"></div>
         </div>
 
-        <!-- Konten Utama (Form Login) -->
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
-            <div>
-                <!-- Tempat Logo Laravel Bawaan Dihilangkan, Diganti Langsung di login.blade.php -->
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white/95 shadow-md overflow-hidden sm:rounded-lg">
+        <!-- Konten Utama -->
+        <div class="min-h-screen flex flex-col sm:justify-center items-center px-4 py-8">
+            <div class="w-full max-w-md bg-white/95 backdrop-blur-sm shadow-2xl overflow-hidden rounded-2xl p-6 sm:p-8 border border-white/20">
                 {{ $slot }}
             </div>
         </div>
