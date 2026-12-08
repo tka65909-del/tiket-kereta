@@ -9,21 +9,30 @@ class NeonConnector extends PostgresConnector
 {
     public function connect(array $config): PDO
     {
-        // Build DSN dengan endpoint ID untuk Neon SNI workaround
-        $endpointId = $config['neon_endpoint'] ?? null;
+        // Ambil endpoint ID dari config atau env langsung
+        $endpointId = $config['neon_endpoint']
+            ?? getenv('NEON_ENDPOINT_ID')
+            ?: null;
 
         if ($endpointId) {
-            $dsn = sprintf(
-                'pgsql:host=%s;port=%d;dbname=%s;sslmode=require;options=endpoint%%3D%s',
-                $config['host'],
-                $config['port'] ?? 5432,
-                $config['database'],
-                $endpointId
-            );
+            $host     = $config['host'];
+            $port     = $config['port'] ?? 5432;
+            $database = $config['database'];
+            $username = $config['username'];
+            $password = $config['password'];
+
+            // Build DSN dengan options=endpoint untuk Neon SNI workaround
+            $dsn = "pgsql:host={$host};port={$port};dbname={$database};sslmode=require;options=endpoint%3D{$endpointId}";
 
             $options = $this->getOptions($config);
 
-            return $this->createConnection($dsn, $config, $options);
+            $pdo = $this->createConnection($dsn, $config, $options);
+
+            // Set timezone dan search_path seperti connector standar
+            $pdo->prepare("SET timezone = 'UTC'")->execute();
+            $pdo->prepare("SET search_path = 'public'")->execute();
+
+            return $pdo;
         }
 
         return parent::connect($config);
