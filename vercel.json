@@ -1,13 +1,8 @@
 {
   "version": 2,
   "framework": null,
-  "buildCommand": "echo skip",
-  "outputDirectory": "public",
   "functions": {
     "api/index.php": {
-      "runtime": "vercel-php@0.9.0"
-    },
-    "api/test.php": {
       "runtime": "vercel-php@0.9.0"
     }
   },
@@ -26,8 +21,35 @@
     "VERCEL": "1"
   },
   "routes": [
-    { "src": "/test", "dest": "/api/test.php" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/api/index.php" }
+    {
+      "src": "/build/assets/(.+\\.css)",
+      "dest": "/public/build/assets/$1",
+      "headers": { "content-type": "text/css; charset=utf-8" }
+    },
+    {
+      "src": "/build/assets/(.+\\.js)",
+      "dest": "/public/build/assets/$1",
+      "headers": { "content-type": "application/javascript; charset=utf-8" }
+    },
+    {
+      "src": "/build/(.*)",
+      "dest": "/public/build/$1"
+    },
+    {
+      "src": "/images/(.*)",
+      "dest": "/public/images/$1"
+    },
+    {
+      "src": "/favicon\\.ico",
+      "dest": "/public/favicon.ico"
+    },
+    {
+      "src": "/robots\\.txt",
+      "dest": "/public/robots.txt"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
   ]
 }
