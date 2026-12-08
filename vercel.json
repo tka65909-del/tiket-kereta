@@ -1,6 +1,8 @@
 {
   "version": 2,
   "framework": null,
+  "outputDirectory": "dist",
+  "buildCommand": "echo skip",
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.9.0"
