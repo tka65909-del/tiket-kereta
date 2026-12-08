@@ -20,7 +20,7 @@
     "APP_URL": "https://tiket-kereta-nine.vercel.app",
     "ASSET_URL": "https://tiket-kereta-nine.vercel.app",
     "DB_CONNECTION": "pgsql",
-    "DB_HOST": "ep-nameless-glitter-bivxhfcb-pooler.c-5.ap-southeast-1.aws.neon.tech",
+    "DB_HOST": "ep-nameless-glitter-bivxhfcb.c-5.ap-southeast-1.aws.neon.tech",
     "DB_PORT": "5432",
     "DB_DATABASE": "neondb",
     "DB_USERNAME": "neondb_owner",
