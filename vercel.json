@@ -6,17 +6,26 @@
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.9.0"
+    },
+    "api/migrate.php": {
+      "runtime": "vercel-php@0.9.0",
+      "maxDuration": 60
     }
   },
   "env": {
     "APP_NAME": "Keretaku",
     "APP_ENV": "production",
     "APP_KEY": "base64:PNrBKHhlswwMJMq+d5gUuzUql10hVCpv8UI7DrsF5UM=",
-    "APP_DEBUG": "true",
+    "APP_DEBUG": "false",
     "APP_URL": "https://tiket-kereta-nine.vercel.app",
     "ASSET_URL": "https://tiket-kereta-nine.vercel.app",
-    "DB_CONNECTION": "sqlite",
-    "DB_DATABASE": "/tmp/database.sqlite",
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "ep-nameless-glitter-bivxhfcb-pooler.c-5.ap-southeast-1.aws.neon.tech",
+    "DB_PORT": "5432",
+    "DB_DATABASE": "neondb",
+    "DB_USERNAME": "neondb_owner",
+    "DB_PASSWORD": "npg_j0YI7MRQOayp",
+    "DB_SSLMODE": "require",
     "CACHE_STORE": "array",
     "SESSION_DRIVER": "cookie",
     "LOG_CHANNEL": "stderr",
@@ -32,6 +41,10 @@
       "src": "/build/assets/(.+\\.js)",
       "headers": { "content-type": "application/javascript; charset=utf-8" },
       "dest": "/build/assets/$1"
+    },
+    {
+      "src": "/migrate-db-now",
+      "dest": "/api/migrate.php"
     },
     {
       "handle": "filesystem"

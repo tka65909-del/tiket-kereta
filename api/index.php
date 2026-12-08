@@ -1,9 +1,5 @@
 <?php
 
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
-error_reporting(E_ALL);
-
 // Buat direktori yang diperlukan Laravel di /tmp
 $dirs = [
     '/tmp/storage/app/public',
@@ -16,21 +12,6 @@ $dirs = [
 foreach ($dirs as $dir) {
     if (!is_dir($dir)) mkdir($dir, 0755, true);
 }
-
-// Copy database SQLite dari repo ke /tmp (agar writable)
-$dbSource = __DIR__ . '/../database/database.sqlite';
-$dbPath   = '/tmp/database.sqlite';
-if (!file_exists($dbPath) || filesize($dbPath) === 0) {
-    copy($dbSource, $dbPath);
-}
-
-// Set env
-putenv('DB_CONNECTION=sqlite');
-putenv('DB_DATABASE=' . $dbPath);
-$_ENV['DB_CONNECTION']    = 'sqlite';
-$_ENV['DB_DATABASE']      = $dbPath;
-$_SERVER['DB_CONNECTION'] = 'sqlite';
-$_SERVER['DB_DATABASE']   = $dbPath;
 
 define('LARAVEL_START', microtime(true));
 
