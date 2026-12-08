@@ -1,5 +1,13 @@
 <?php
 
+// DEBUG: tampilkan versi PHP dulu
+if (isset($_GET['phpinfo'])) {
+    echo 'PHP Version: ' . PHP_VERSION . '<br>';
+    echo 'PHP Major: ' . PHP_MAJOR_VERSION . '<br>';
+    phpinfo();
+    exit;
+}
+
 // Initialize SQLite database for Vercel serverless environment
 $dbPath = '/tmp/database.sqlite';
 if (!file_exists($dbPath)) {
