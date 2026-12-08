@@ -12,7 +12,7 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
         <!-- App CSS & JS -->
-        <link rel="stylesheet" href="{{ asset('build/assets/app-9FUxs5JH.css') }}">
+        <link rel="stylesheet" href="{{ asset('build/assets/app-ZaCvekh5.css') }}">
         <script src="{{ asset('build/assets/app-Dr67-uCa.js') }}" defer></script>
     </head>
     <body class="font-sans antialiased">

@@ -15,7 +15,7 @@
         <script src="https://cdn.tailwindcss.com"></script>
 
         <!-- App CSS -->
-        <link rel="stylesheet" href="{{ asset('build/assets/app-9FUxs5JH.css') }}">
+        <link rel="stylesheet" href="{{ asset('build/assets/app-ZaCvekh5.css') }}">
         <script src="{{ asset('build/assets/app-Dr67-uCa.js') }}" defer></script>
     </head>
     <body class="font-sans text-gray-900 antialiased">
