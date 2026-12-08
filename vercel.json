@@ -17,6 +17,7 @@
     "APP_KEY": "base64:PNrBKHhlswwMJMq+d5gUuzUql10hVCpv8UI7DrsF5UM=",
     "APP_DEBUG": "true",
     "APP_URL": "https://tiket-kereta-nine.vercel.app",
+    "ASSET_URL": "https://tiket-kereta-nine.vercel.app",
     "DB_CONNECTION": "sqlite",
     "DB_DATABASE": "/tmp/database.sqlite",
     "CACHE_STORE": "array",
