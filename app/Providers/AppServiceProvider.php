@@ -9,10 +9,16 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Neon SNI fix: set PGOPTIONS env var before connection is made
-        if (env('NEON_ENDPOINT_ID')) {
-            putenv('PGOPTIONS=--cluster=' . env('NEON_ENDPOINT_ID'));
-            $_ENV['PGOPTIONS'] = '--cluster=' . env('NEON_ENDPOINT_ID');
+        // Neon SNI fix: inject endpoint ID via PGOPTIONS
+        $endpointId = env('NEON_ENDPOINT_ID');
+        if ($endpointId) {
+            $existing = getenv('PGOPTIONS') ?: '';
+            $endpoint = 'endpoint=' . $endpointId;
+            // Append ke PGOPTIONS yang sudah ada jika perlu
+            $newOptions = trim($existing . ' --' . $endpoint);
+            putenv('PGOPTIONS=' . $newOptions);
+            $_ENV['PGOPTIONS']    = $newOptions;
+            $_SERVER['PGOPTIONS'] = $newOptions;
         }
     }
 
