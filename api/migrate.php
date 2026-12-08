@@ -1,6 +1,5 @@
 <?php
 
-// One-time migration script - DELETE AFTER USE
 $dirs = [
     '/tmp/storage/app/public',
     '/tmp/storage/framework/cache/data',
@@ -22,13 +21,27 @@ $app->useBootstrapPath('/tmp/bootstrap');
 
 $artisan = $app->make(Illuminate\Contracts\Console\Kernel::class);
 
+$action = $_GET['action'] ?? 'migrate';
+
 echo "<pre>";
-echo "=== MIGRATE ===\n";
-$artisan->call('migrate', ['--force' => true]);
-echo $artisan->output();
 
-echo "\n=== SEED ===\n";
-$artisan->call('db:seed', ['--force' => true]);
-echo $artisan->output();
+if ($action === 'migrate') {
+    echo "=== RUNNING MIGRATE ===\n";
+    $artisan->call('migrate', ['--force' => true]);
+    echo $artisan->output();
+    echo "\nMigrate done! Now open: <a href='/migrate-db-now?action=seed'>/migrate-db-now?action=seed</a>";
 
-echo "\nDONE!</pre>";
+} elseif ($action === 'seed') {
+    echo "=== RUNNING SEED (users only) ===\n";
+    $artisan->call('db:seed', ['--class' => 'UserSeeder', '--force' => true]);
+    echo $artisan->output();
+    echo "\nUsers done! Now open: <a href='/migrate-db-now?action=trains'>/migrate-db-now?action=trains</a>";
+
+} elseif ($action === 'trains') {
+    echo "=== RUNNING TRAIN SEEDER ===\n";
+    $artisan->call('db:seed', ['--class' => 'TrainSeeder', '--force' => true]);
+    echo $artisan->output();
+    echo "\nALL DONE! Database ready.";
+}
+
+echo "</pre>";

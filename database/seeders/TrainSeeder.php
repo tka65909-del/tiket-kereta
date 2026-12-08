@@ -134,8 +134,8 @@ class TrainSeeder extends Seeder
             ],
         ];
 
-        // Buat jadwal untuk 30 hari ke depan agar selalu ada jadwal tersedia
-        for ($hari = 1; $hari <= 30; $hari++) {
+        // Buat jadwal untuk 7 hari ke depan
+        for ($hari = 1; $hari <= 7; $hari++) {
             $tanggal = Carbon::now()->addDays($hari)->format('Y-m-d');
 
             foreach ($dataKereta as $item) {
