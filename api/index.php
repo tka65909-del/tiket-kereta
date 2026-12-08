@@ -1,22 +1,25 @@
 <?php
 
-// DEBUG: tampilkan versi PHP dulu
+// Debug mode - akses ?phpinfo=1 untuk lihat error
 if (isset($_GET['phpinfo'])) {
-    echo 'PHP Version: ' . PHP_VERSION . '<br>';
-    echo 'PHP Major: ' . PHP_MAJOR_VERSION . '<br>';
-    phpinfo();
+    echo 'PHP Version: ' . PHP_VERSION;
     exit;
 }
 
-// Initialize SQLite database for Vercel serverless environment
 $dbPath = '/tmp/database.sqlite';
+
+// Buat file SQLite jika belum ada
 if (!file_exists($dbPath)) {
     touch($dbPath);
 }
 
-// Set environment variables for SQLite
+// Set env untuk SQLite
 putenv('DB_CONNECTION=sqlite');
 putenv('DB_DATABASE=' . $dbPath);
+$_ENV['DB_CONNECTION'] = 'sqlite';
+$_ENV['DB_DATABASE'] = $dbPath;
+$_SERVER['DB_CONNECTION'] = 'sqlite';
+$_SERVER['DB_DATABASE'] = $dbPath;
 
-// Forward Vercel requests to normal index.php
+// Forward ke Laravel
 require __DIR__ . '/../public/index.php';
