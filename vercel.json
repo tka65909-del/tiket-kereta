@@ -2,7 +2,7 @@
   "version": 2,
   "framework": null,
   "outputDirectory": "dist",
-  "buildCommand": "echo skip",
+  "buildCommand": "cp -r public/build dist/build && cp -r public/images dist/images && cp public/favicon.ico dist/favicon.ico && cp public/robots.txt dist/robots.txt",
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.9.0"
@@ -25,29 +25,16 @@
   "routes": [
     {
       "src": "/build/assets/(.+\\.css)",
-      "dest": "/public/build/assets/$1",
-      "headers": { "content-type": "text/css; charset=utf-8" }
+      "headers": { "content-type": "text/css; charset=utf-8" },
+      "dest": "/build/assets/$1"
     },
     {
       "src": "/build/assets/(.+\\.js)",
-      "dest": "/public/build/assets/$1",
-      "headers": { "content-type": "application/javascript; charset=utf-8" }
+      "headers": { "content-type": "application/javascript; charset=utf-8" },
+      "dest": "/build/assets/$1"
     },
     {
-      "src": "/build/(.*)",
-      "dest": "/public/build/$1"
-    },
-    {
-      "src": "/images/(.*)",
-      "dest": "/public/images/$1"
-    },
-    {
-      "src": "/favicon\\.ico",
-      "dest": "/public/favicon.ico"
-    },
-    {
-      "src": "/robots\\.txt",
-      "dest": "/public/robots.txt"
+      "handle": "filesystem"
     },
     {
       "src": "/(.*)",
