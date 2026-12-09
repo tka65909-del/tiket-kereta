@@ -1,5 +1,11 @@
 <?php
 
+// HARUS paling awal sebelum apapun — libpq membaca PGOPTIONS saat PDO pertama dibuat
+$neonEndpoint = getenv('NEON_ENDPOINT_ID');
+if ($neonEndpoint) {
+    putenv('PGOPTIONS=endpoint=' . $neonEndpoint);
+}
+
 $dirs = [
     '/tmp/storage/app/public',
     '/tmp/storage/framework/cache/data',
