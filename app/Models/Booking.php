@@ -16,6 +16,8 @@ class Booking extends Model
         'seat_booked',
         'total_price',
         'status',
+        'payment_method',
+        'payment_code',
     ];
     public function user() { return $this->belongsTo(User::class); }
 public function schedule() { return $this->belongsTo(Schedule::class); }

@@ -116,9 +116,13 @@ class BookingController extends Controller
     {
         $booking = Booking::findOrFail($id);
         
-        $booking->update([
+        // Update langsung via query builder untuk memastikan tersimpan
+        Booking::where('id', $id)->update([
             'status' => 'paid'
         ]);
+
+        // Refresh model dari database
+        $booking->refresh();
 
         return redirect()->route('bookings.show', $booking->id)
                          ->with('success', 'Pembayaran berhasil! Tiket Anda sekarang aktif.');
