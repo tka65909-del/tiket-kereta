@@ -41,9 +41,9 @@ class BookingController extends Controller
     // Membatalkan pesanan
     public function cancel(Booking $booking)
     {
-        $booking->update([
-            'status' => 'cancelled'
-        ]);
+        \Illuminate\Support\Facades\DB::table('bookings')
+            ->where('id', $booking->id)
+            ->update(['status' => 'cancelled']);
 
         return redirect()->back()->with('success', 'Pesanan tiket berhasil dibatalkan.');
     }
@@ -94,11 +94,13 @@ class BookingController extends Controller
         }
 
         // Simpan metode pembayaran dan kodenya ke database
-        $booking->update([
-            'payment_method' => $request->payment_method,
-            'payment_code' => $paymentCode,
-            'status' => 'pending'
-        ]);
+        \Illuminate\Support\Facades\DB::table('bookings')
+            ->where('id', $booking->id)
+            ->update([
+                'payment_method' => $request->payment_method,
+                'payment_code'   => $paymentCode,
+                'status'         => 'pending',
+            ]);
 
         return redirect()->route('bookings.instruction', $booking->id)
                          ->with('success', 'Silakan selesaikan pembayaran Anda.');
@@ -114,17 +116,12 @@ class BookingController extends Controller
     // Simulasi pembayaran berhasil (Callback lokal agar status menjadi paid)
     public function simulateSuccess($id)
     {
-        $booking = Booking::findOrFail($id);
-        
-        // Update langsung via query builder untuk memastikan tersimpan
-        Booking::where('id', $id)->update([
-            'status' => 'paid'
-        ]);
+        // Update langsung via raw query untuk bypass semua layer Laravel
+        \Illuminate\Support\Facades\DB::table('bookings')
+            ->where('id', $id)
+            ->update(['status' => 'paid']);
 
-        // Refresh model dari database
-        $booking->refresh();
-
-        return redirect()->route('bookings.show', $booking->id)
-                         ->with('success', 'Pembayaran berhasil! Tiket Anda sekarang aktif.');
+        return redirect()->route('bookings.index')
+                         ->with('success', 'Pembayaran berhasil! Status tiket sudah diperbarui.');
     }
 }
