@@ -43,6 +43,7 @@
             <div class="text-center mb-6">
                 <h2 class="text-3xl font-bold text-blue-600 mb-2">Selamat Datang di Layanan Pemesanan Tiket Kereta</h2>
                 <p class="text-gray-600">Cari rute perjalanan, pilih kelas, kursi, dan pesan makanan favorit Anda dengan mudah.</p>
+                <p class="text-sm text-amber-600 font-medium mt-2">⚠️ Catatan: Isi nama stasiun asal dan tujuan sesuai dengan yang tertera pada daftar jadwal di bawah. Contoh: <strong>Gambir (Jakarta)</strong> atau <strong>Bandung</strong>.</p>
             </div>
             
             <!-- Form Pencarian & Filter -->
