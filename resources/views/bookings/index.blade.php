@@ -1,9 +1,12 @@
 <x-app-layout>
+    <!-- CDN Tailwind agar warna, gradasi, dan utility class selalu aktif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Header dengan Gradasi Warna Biru KAI -->
     <x-slot name="header">
         <div class="bg-gradient-to-r from-blue-700 to-blue-500 -m-6 p-6 text-white shadow-md flex justify-between items-center">
             <div>
-                <h2 class="font-bold text-2xl leading-tight">
+                <h2 class="font-bold text-2xl leading-tight text-white">
                     {{ __('Riwayat Pemesanan & E-Ticket') }}
                 </h2>
                 <p class="text-blue-100 text-sm mt-1">Daftar tiket perjalanan kereta api yang telah Anda pesan.</p>
@@ -40,7 +43,13 @@
                                 </span>
                                 <span class="px-2.5 py-0.5 text-xs font-semibold rounded uppercase 
                                     {{ $booking->status == 'cancelled' ? 'bg-red-100 text-red-800' : ($booking->status == 'paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800') }}">
-                                    Status: {{ $booking->status }}
+                                    @if($booking->status == 'paid')
+                                        ✓ Lunas
+                                    @elseif($booking->status == 'cancelled')
+                                        ✗ Dibatalkan
+                                    @else
+                                        ⏳ Belum Bayar
+                                    @endif
                                 </span>
                             </div>
 
