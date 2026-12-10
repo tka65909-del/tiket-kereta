@@ -116,12 +116,22 @@ class BookingController extends Controller
     // Simulasi pembayaran berhasil (Callback lokal agar status menjadi paid)
     public function simulateSuccess($id)
     {
-        // Update langsung via raw query untuk bypass semua layer Laravel
-        \Illuminate\Support\Facades\DB::table('bookings')
-            ->where('id', $id)
-            ->update(['status' => 'paid']);
+        try {
+            // Gunakan raw PDO via DB connection untuk memastikan query dieksekusi
+            $affected = \Illuminate\Support\Facades\DB::table('bookings')
+                ->where('id', (int) $id)
+                ->update(['status' => 'paid', 'updated_at' => now()]);
 
-        return redirect()->route('bookings.index')
-                         ->with('success', 'Pembayaran berhasil! Status tiket sudah diperbarui.');
+            if ($affected > 0) {
+                return redirect()->route('bookings.index')
+                    ->with('success', '✅ Pembayaran berhasil! Status tiket telah diperbarui menjadi Lunas.');
+            } else {
+                return redirect()->route('bookings.index')
+                    ->with('error', 'Pesanan tidak ditemukan atau sudah diperbarui.');
+            }
+        } catch (\Exception $e) {
+            return redirect()->route('bookings.index')
+                ->with('error', 'Gagal memperbarui status: ' . $e->getMessage());
+        }
     }
 }

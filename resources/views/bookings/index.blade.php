@@ -31,6 +31,13 @@
                 </div>
             @endif
 
+            @if(session('error'))
+                <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-lg shadow-sm" role="alert">
+                    <p class="font-bold">Error!</p>
+                    <p>{{ session('error') }}</p>
+                </div>
+            @endif
+
             <!-- Daftar Riwayat Card -->
             <div class="space-y-4">
                 @forelse($bookings as $booking)
