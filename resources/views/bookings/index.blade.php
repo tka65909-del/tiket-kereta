@@ -100,14 +100,9 @@
                                         </button>
                                     </form>
                                 @else
-                                    <!-- Tombol Unduh PDF jika sudah lunas -->
-                                    <a href="{{ route('bookings.download', $booking->id) }}" class="bg-blue-600 text-white text-center px-4 py-2 rounded-lg font-semibold text-sm hover:bg-blue-700 shadow transition">
-                                        📥 Unduh PDF
-                                    </a>
-
-                                    <!-- Tombol Kelola -->
-                                    <a href="{{ route('bookings.show', $booking->id) }}" class="border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2 rounded-lg font-semibold text-sm transition text-center">
-                                        Kelola
+                                    <!-- Tombol Bukti Pembayaran jika sudah lunas -->
+                                    <a href="{{ route('bookings.show', $booking->id) }}" class="bg-green-600 text-white text-center px-4 py-2 rounded-lg font-semibold text-sm hover:bg-green-700 shadow transition">
+                                        🧾 Bukti Pembayaran
                                     </a>
                                 @endif
                             </div>
