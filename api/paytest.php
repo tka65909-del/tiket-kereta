@@ -1,6 +1,5 @@
 <?php
 
-// Test update booking status langsung
 $neonEndpoint = 'ep-nameless-glitter-bivxhfcb';
 putenv('PGOPTIONS=endpoint=' . $neonEndpoint);
 $_ENV['PGOPTIONS'] = 'endpoint=' . $neonEndpoint;
@@ -15,22 +14,37 @@ $app->useStoragePath('/tmp/storage');
 $app->useBootstrapPath('/tmp/bootstrap');
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
+$action = $_GET['action'] ?? 'list';
 $id = $_GET['id'] ?? null;
+
 echo "<pre>";
-if (!$id) {
-    // Tampilkan semua booking
-    $bookings = \Illuminate\Support\Facades\DB::table('bookings')->select('id','status','user_id')->get();
+
+if ($action === 'paid' && $id) {
+    $affected = \Illuminate\Support\Facades\DB::table('bookings')
+        ->where('id', (int)$id)
+        ->update(['status' => 'paid', 'updated_at' => now()]);
+    echo "Updated $affected rows → id=$id status=paid\n";
+
+} elseif ($action === 'cleanup') {
+    // Hapus booking pending duplikat yang menumpuk (id 14-34)
+    $affected = \Illuminate\Support\Facades\DB::table('bookings')
+        ->whereIn('id', range(14, 34))
+        ->where('status', 'pending')
+        ->delete();
+    echo "Deleted $affected duplicate pending bookings (id 14-34)\n";
+
+} else {
+    $bookings = \Illuminate\Support\Facades\DB::table('bookings')
+        ->select('id','status','user_id')
+        ->orderBy('id')
+        ->get();
     echo "BOOKINGS:\n";
     foreach ($bookings as $b) {
         echo "  id={$b->id} status={$b->status} user_id={$b->user_id}\n";
     }
-    echo "\nUntuk update: ?id=NOMOR_ID\n";
-} else {
-    // Update status
-    $affected = \Illuminate\Support\Facades\DB::table('bookings')
-        ->where('id', (int)$id)
-        ->update(['status' => 'paid', 'updated_at' => now()]);
-    echo "Updated $affected rows for id=$id\n";
-    echo "New status: " . \Illuminate\Support\Facades\DB::table('bookings')->where('id',$id)->value('status') . "\n";
+    echo "\nActions:\n";
+    echo "  ?action=paid&id=X  → set booking X to paid\n";
+    echo "  ?action=cleanup    → delete pending bookings id 14-34\n";
 }
+
 echo "</pre>";

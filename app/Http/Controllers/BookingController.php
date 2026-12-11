@@ -92,18 +92,19 @@ class BookingController extends Controller
         // Simulasi membuat nomor Virtual Account atau Kode Bayar otomatis
         $paymentCode = '';
         if (in_array($request->payment_method, ['bca_va', 'mandiri_va', 'bri_va'])) {
-            $paymentCode = '8800' . rand(10000000, 99999999); // Contoh Nomor VA
+            $paymentCode = '8800' . rand(10000000, 99999999);
         } else {
-            $paymentCode = 'WALLET-' . strtoupper(uniqid()); // Contoh Transaksi E-Wallet
+            $paymentCode = 'WALLET-' . strtoupper(uniqid());
         }
 
-        // Simpan metode pembayaran dan kodenya ke database
+        // Gunakan raw DB query agar PGOPTIONS aktif
         \Illuminate\Support\Facades\DB::table('bookings')
             ->where('id', $booking->id)
             ->update([
                 'payment_method' => $request->payment_method,
                 'payment_code'   => $paymentCode,
                 'status'         => 'pending',
+                'updated_at'     => now(),
             ]);
 
         return redirect()->route('bookings.instruction', $booking->id)
