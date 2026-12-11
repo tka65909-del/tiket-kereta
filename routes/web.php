@@ -37,7 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/bookings/{id}/checkout', [BookingController::class, 'checkout'])->name('bookings.checkout');
     Route::post('/bookings/{id}/pay', [BookingController::class, 'processPayment'])->name('bookings.pay');
     Route::get('/bookings/{id}/instruction', [BookingController::class, 'instruction'])->name('bookings.instruction');
-    Route::post('/bookings/{id}/simulate-success', [BookingController::class, 'simulateSuccess'])->name('bookings.simulate.success');
+    Route::get('/bookings/{id}/simulate-success', [BookingController::class, 'simulateSuccess'])->name('bookings.simulate.success');
 });
 
 require __DIR__.'/auth.php';

@@ -117,11 +117,10 @@ class BookingController extends Controller
         return view('bookings.instruction', compact('booking'));
     }
 
-    // Simulasi pembayaran berhasil (Callback lokal agar status menjadi paid)
+    // Konfirmasi pembayaran berhasil - via GET agar PGOPTIONS aktif
     public function simulateSuccess($id)
     {
         try {
-            // Gunakan raw PDO via DB connection untuk memastikan query dieksekusi
             $affected = \Illuminate\Support\Facades\DB::table('bookings')
                 ->where('id', (int) $id)
                 ->update(['status' => 'paid', 'updated_at' => now()]);
@@ -135,7 +134,7 @@ class BookingController extends Controller
             }
         } catch (\Exception $e) {
             return redirect()->route('bookings.index')
-                ->with('error', 'Gagal memperbarui status: ' . $e->getMessage());
+                ->with('error', 'Gagal: ' . $e->getMessage());
         }
     }
 }

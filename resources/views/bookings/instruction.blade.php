@@ -38,12 +38,10 @@
                 <!-- Konfirmasi Pembayaran -->
                 <div class="border-t pt-6 space-y-3">
                     <p class="text-xs text-gray-400">Klik tombol di bawah setelah menyelesaikan pembayaran:</p>
-                    <form action="{{ route('bookings.simulate.success', $booking->id) }}" method="POST">
-                        @csrf
-                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow transition">
-                            ✅ Saya Sudah Bayar — Konfirmasi Pembayaran
-                        </button>
-                    </form>
+                    <a href="{{ route('bookings.simulate.success', $booking->id) }}"
+                       class="block w-full text-center bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow transition">
+                        ✅ Saya Sudah Bayar — Konfirmasi Pembayaran
+                    </a>
                 </div>
 
                 <div class="pt-2">
