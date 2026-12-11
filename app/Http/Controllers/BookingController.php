@@ -32,9 +32,13 @@ class BookingController extends Controller
         return redirect()->route('bookings.index')->with('success', 'Tiket berhasil dipesan!');
     }
 
-    // Menampilkan daftar riwayat pemesanan
+        // Menampilkan daftar riwayat pemesanan
     public function index() {
-        $bookings = Booking::where('user_id', Auth::id())->with('schedule.train')->get();
+        $bookings = Booking::where('user_id', Auth::id())
+            ->with('schedule.train')
+            ->whereIn('status', ['pending', 'paid'])
+            ->orderBy('created_at', 'desc')
+            ->get();
         return view('bookings.index', compact('bookings'));
     }
 

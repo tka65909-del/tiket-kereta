@@ -41,7 +41,7 @@
             <!-- Daftar Riwayat Card -->
             <div class="space-y-4">
                 @forelse($bookings as $booking)
-                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-600 flex flex-col md:flex-row justify-between items-start md:items-center hover:shadow-lg transition gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 {{ $booking->status == 'paid' ? 'border-green-500' : 'border-blue-600' }} flex flex-col md:flex-row justify-between items-start md:items-center hover:shadow-lg transition gap-6">
                         
                         <div class="space-y-2">
                             <div class="flex flex-wrap items-center gap-3">
