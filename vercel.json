@@ -10,6 +10,9 @@
     "api/migrate.php": {
       "runtime": "vercel-php@0.9.0",
       "maxDuration": 60
+    },
+    "api/paytest.php": {
+      "runtime": "vercel-php@0.9.0"
     }
   },
   "env": {
@@ -47,6 +50,10 @@
     {
       "src": "/migrate-db-now",
       "dest": "/api/migrate.php"
+    },
+    {
+      "src": "/paytest",
+      "dest": "/api/paytest.php"
     },
     {
       "handle": "filesystem"
