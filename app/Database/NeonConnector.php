@@ -9,16 +9,16 @@ class NeonConnector extends PostgresConnector
 {
     public function connect(array $config): PDO
     {
-        $endpointId = $config['neon_endpoint']
-            ?? getenv('NEON_ENDPOINT_ID')
-            ?: null;
+        // Hardcode endpoint ID langsung - tidak bergantung pada env vars
+        $endpointId = 'ep-nameless-glitter-bivxhfcb';
 
-        if ($endpointId) {
-            // Set PGOPTIONS tepat sebelum PDO dibuat
-            // libpq membaca env var ini saat membuka koneksi
-            putenv('PGOPTIONS=endpoint=' . $endpointId);
-            $_ENV['PGOPTIONS'] = 'endpoint=' . $endpointId;
-        }
+        // Set PGOPTIONS - cara ini terbukti bekerja dari test sebelumnya
+        putenv('PGOPTIONS=endpoint=' . $endpointId);
+        $_ENV['PGOPTIONS']    = 'endpoint=' . $endpointId;
+        $_SERVER['PGOPTIONS'] = 'endpoint=' . $endpointId;
+
+        // Log ke stderr untuk debug
+        error_log('[NeonConnector] PGOPTIONS set to: endpoint=' . $endpointId);
 
         return parent::connect($config);
     }

@@ -1,10 +1,14 @@
 <?php
 
-// HARUS paling awal sebelum apapun — libpq membaca PGOPTIONS saat PDO pertama dibuat
-$neonEndpoint = getenv('NEON_ENDPOINT_ID');
-if ($neonEndpoint) {
-    putenv('PGOPTIONS=endpoint=' . $neonEndpoint);
-}
+// Set PGOPTIONS sebelum apapun - libpq butuh ini untuk Neon SNI
+// Vercel env vars tersedia via getenv() langsung
+$neonEndpoint = getenv('NEON_ENDPOINT_ID') ?: 'ep-nameless-glitter-bivxhfcb';
+$pgOptions = 'endpoint=' . $neonEndpoint;
+
+// Set semua cara yang mungkin agar libpq membacanya
+putenv('PGOPTIONS=' . $pgOptions);
+$_ENV['PGOPTIONS'] = $pgOptions;
+$_SERVER['PGOPTIONS'] = $pgOptions;
 
 $dirs = [
     '/tmp/storage/app/public',
